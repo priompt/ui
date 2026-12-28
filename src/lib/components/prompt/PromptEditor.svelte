@@ -46,8 +46,9 @@
         bind:this={textareaEl}
         bind:value={content}
         onscroll={handleScroll}
-        class="flex-1 resize-none bg-transparent font-mono text-sm text-foreground outline-none"
-        style="padding: 12px 16px; line-height: 24px; height: {Math.max(lineCount + 1, 20) * 24 + 24}px; overflow-y: auto; max-height: 70vh;"
+        wrap="off"
+        class="min-w-0 flex-1 resize-none bg-transparent font-mono text-sm text-foreground outline-none"
+        style="padding: 12px 16px; line-height: 24px; height: {Math.max(lineCount + 1, 20) * 24 + 24}px; overflow-x: auto; overflow-y: auto; max-height: 70vh; white-space: pre;"
         spellcheck="false"
       ></textarea>
     </div>
