@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { FileText, History, GitBranch, Settings } from '@lucide/svelte';
+	import { namespaceTab } from '$lib/utils/namespace-tab';
 
 	interface Props {
 		namespace: string;
@@ -15,21 +16,16 @@
 		{ id: 'settings', label: 'Settings', icon: Settings, href: `/${namespace}/settings` }
 	] as const);
 
-	const activeTab = $derived(() => {
-		const path = page.url.pathname;
-		if (path.includes('/commits') || path.includes('/commit/')) return 'history';
-		if (path.includes('/branches') || path.includes('/compare/')) return 'branches';
-		if (path.includes('/settings')) return 'settings';
-		return 'code';
-	});
+	const activeTab = $derived(namespaceTab(page.url.pathname));
 </script>
 
 <nav class="mb-6 border-b border-border/30">
 	<div class="flex gap-0">
 		{#each tabs as tab}
-			{@const isActive = activeTab() === tab.id}
+			{@const isActive = activeTab === tab.id}
 			<a
 				href={tab.href}
+				aria-current={isActive ? 'page' : undefined}
 				class="relative flex items-center gap-1.5 px-4 py-2.5 text-sm transition-colors
 					{isActive ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground'}"
 			>
